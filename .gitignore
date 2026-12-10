@@ -1,0 +1,4 @@
+#  To ignore environment files and vscode configuration file from tracking list
+.venv/
+
+.vscode/
