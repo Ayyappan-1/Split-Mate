@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../css/signup.css">
+    <script src="../JS/signup.js" defer></script>
+    <title>Sign Up</title>
+</head>
+<body>
+    <form id="signup-form"  novalidate>
+        <h3>Join Us</h3>
+        <label id="fname-label" for="first-name">First Name</label><br>
+        <input type="text" id="first-name" name="first-name" autocomplete="name"> <br>
+
+        <label for="last-name" id="lname-label"></label>Last Name<br>
+        <input type="text" id="last-name" name="last-name"  ><br>
+
+        <label for="email" id="email-label">Email</label><br>
+        <input type="email" id="emial" name="email" autocomplete="email"><br>
+
+        <label for="password" id="password-label">Password</label><br>
+        <input type="password" name="password" id="password" autocomplete="new-password" ><br>
+
+        <label for="repassword" id="password-label">Confirm Password</label><br>
+        <input  type="password" name="repassword" id="repassword">
+
+        <button type="submit" id="submit-button">Register</button>
+    </form>
+</body>
+</html>
