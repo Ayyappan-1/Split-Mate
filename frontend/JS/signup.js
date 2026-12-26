@@ -5,6 +5,7 @@ const lname_error=document.querySelector("#lname-error")
 const email_error=document.querySelector("#email-error")
 const password_error=document.querySelector("#password-error")
 const re_password_error=document.querySelector("#repassword-error")
+const url="http://127.0.0.1:8000/signin"
 
 const nameregex=/^[a-zA-Z ]{2,}$/
 const emailregex=/^[a-zA-Z-_0-9\.]+@[a-zA-Z0-9-]+\.[a-zA-Z]{2,}$/
@@ -13,17 +14,17 @@ const password2=/(?=.*[A-Z])/
 const password3=/(?=.*[^a-zA-Z0-9\s])/
 const password4=/(?=.*[0-9])/
 
-signup.addEventListener("submit", function (e){
+signup.addEventListener("submit", async function (e){
     e.preventDefault()
     const rawdata=new FormData(signup)
     const data= Object.fromEntries(rawdata.entries())
-    const isvalid=true 
+    let isvalid=true 
 
-    if(data["first-name"].trim().length===0){ 
+    if(data["first_name"].trim().length===0){ 
         fname_error.innerText="Enter the name"
         isvalid=false 
     } 
-    else if(!nameregex.test(data["first-name"].trim())) { 
+    else if(!nameregex.test(data["first_name"].trim())) { 
         fname_error.innerText="Name should not contain numbers"
         isvalid=false 
     }
@@ -32,7 +33,7 @@ signup.addEventListener("submit", function (e){
     }
 
 
-    if(!nameregex.test(data["last-name"].trim().length>0 && data["last-name"].trim())){
+    if(!nameregex.test(data["last_name"].trim().length>0 && data["last_name"].trim())){
         lname_error.innerText="Name should not contain numbers"
         isvalid=false 
     }
@@ -80,7 +81,7 @@ signup.addEventListener("submit", function (e){
         password_error.innerText="Password should contain atleast 1 number"
         isvalid=false 
     }
-    else if(!data["passowrd"].trim().length<8){
+    else if(data["password"].trim().length<8){
         password_error.innerText="Password should contain atleast 8 characters"
         isvalid=false 
 
@@ -89,7 +90,19 @@ signup.addEventListener("submit", function (e){
         password_error.innerText=""
     }
 
+    
     if(isvalid){
+        const response=await fetch(url,{
+            "method":"POST",
+            "headers":{
+                "Content-Type":"application/json"
+            },
+            "body":JSON.stringify(data)
+        }) 
+        if(response.ok){
+            window.location.href = "../Pages/home.html";
+
+        }
 
     }
 
