@@ -3,12 +3,16 @@ from fastapi.middleware.cors import CORSMiddleware
 import pydantic as pd
 from service.security import create_hash
 
-class model(pd.BaseModel):
+class signup_model(pd.BaseModel):
     first_name: str
     last_name : str | None =None 
     email : str
     password: str
     repassword : str
+
+class login_model(pd.BaseModel):
+    email: str
+    password:str
     
 
 app=FastAPI()
@@ -19,6 +23,11 @@ app.add_middleware(CORSMiddleware,
                    allow_methods=["*"],
                    allow_headers=["*"])
 @app.post("/signin")
-def signup(obj : model):
-    hash=create_hash(obj.password)
+def signup(signin_data : signup_model):
+    hash=create_hash(signin_data.password)
     return {"Message": "Received"}
+
+@app.post("/login")
+def login(login_data: login_model):
+    print(login_data)
+    return {"Message ": "Received"}
